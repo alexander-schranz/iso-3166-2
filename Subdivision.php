@@ -61,11 +61,11 @@ class Subdivision
      *
      * @return array
      */
-    protected static function loadSubdivisionFile($countryCode, $locale = null)
+    protected static function loadSubdivisionFile($countryCode, $locale = '')
     {
         $data = self::loadJsonFile(self::getSubdivisionFilePath($countryCode));
         
-        if ($locale) {
+        if (!empty($locale)) {
             $data = array_merge(
                 $data,
                 self::loadJsonFile(self::getSubdivisionLocaleFilePath($countryCode, $locale))
@@ -81,11 +81,11 @@ class Subdivision
      *
      * @return array
      */
-    public static function getSubdivisions($countryCode, $locale = null)
+    public static function getSubdivisions($countryCode, $locale = '')
     {
         return self::loadSubdivisionFile(
             strtolower($countryCode), 
-            strtolower($locale)
+            strtolower(trim($locale))
         );
     }
 }
